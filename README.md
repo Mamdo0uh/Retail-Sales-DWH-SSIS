@@ -27,13 +27,13 @@ The SSIS solution (`Sales SSIS Project`) is structured into four modular package
 Each dimension package extracts source records, applies derived transformations and data type conversions, and uses the **Slowly Changing Dimension (SCD)** transformation to insert new records and update changing attributes via `OLE DB Command`:
 
 * **Customer Dimension (`CustomerDim.dtsx`):** Processes and loads **19,143** customer records.
-  ![Customer Dimension Data Flow](docs/screenshots/customer_dim.png)
+  ![Customer Dimension Data Flow](screenshots/CustomerDim.png)
 
 * **Product Dimension (`ProductDim.dtsx`):** Processes and loads **504** product records with category and pricing attributes.
-  ![Product Dimension Data Flow](docs/screenshots/product_dim.png)
+  ![Product Dimension Data Flow](screenshots/ProductDim.png)
 
 * **Salesman Dimension (`SalesMan.dtsx`):** Processes and loads **17** sales representative records and territory assignments.
-  ![Salesman Dimension Data Flow](docs/screenshots/salesman_dim.png)
+  ![Salesman Dimension Data Flow](screenshots/SalesmanDim.png)
 
 ---
 
@@ -43,7 +43,7 @@ The fact package implements a three-stage **Control Flow** pattern for reliable 
 2. **`Sales_Fact_Table` (Data Flow Task):** Extracts delta records since `last_load_date`, performs surrogate key lookups against `dimcustomer`, `dimproduct`, and `dimsalesman`, applies derived column calculations, and loads records into `dbo.factsales`.
 3. **`SQL_update_last_load_date`:** Updates `dbo.meta_control_table` with the latest processed timestamp upon successful load completion.
 
-![Sales Fact Control Flow](docs/screenshots/ctrl_flow_fact.png)
+![Sales Fact Control Flow](screenshots/CTRL_Flow_Fact.png)
 
 ---
 

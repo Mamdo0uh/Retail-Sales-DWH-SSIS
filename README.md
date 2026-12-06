@@ -71,4 +71,4 @@ The fact package implements a three-stage **Control Flow** pattern for reliable 
 Feel free to reach out for collaboration, feedback, or opportunities in **Data Engineering** and **Business Intelligence**:
 
 * **LinkedIn:** [Mohammed Mamdouh](https://www.linkedin.com/in/mohammed-mamdouh-986976224/)
-* **Email:** [your.email@example.com](mailto:mamdouhd845@gmail.com)
+* **Email:** [mamdouhd845@gmail.com](mailto:mamdouhd845@gmail.com)

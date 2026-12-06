@@ -15,7 +15,7 @@ The data warehouse (`sales_dwh`) follows a classic **Star Schema** design optimi
   * `dbo.dimsalesman`: Stores sales representative profiles, job titles, territories, and quotas.
 * **Metadata Control Table (`dbo.meta_control_table`):** Tracks the high-watermark (`last_load_date`) per source table to orchestrate incremental fact loading.
 
-![Data Warehouse Star Schema](docs/screenshots/dwh_schema.png)
+![Data Warehouse Star Schema](screenshots/Dwh_schema.png)
 
 ---
 

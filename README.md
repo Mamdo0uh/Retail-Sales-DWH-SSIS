@@ -1,4 +1,4 @@
-# Retail Sales Data Warehouse & Incremental ETL Pipeline (SSIS)
+# Retail Sales Data Warehouse & ETL Pipeline (SSIS)
 
 An end-to-end **Retail Data Warehouse (Star Schema)** and **ETL Pipeline** built with **SQL Server (T-SQL)** and **SQL Server Integration Services (SSIS)**. The solution extracts operational sales data, handles dimension updates using **Slowly Changing Dimensions (SCD)**, and performs **metadata-driven incremental loads** into the central fact table.
 
@@ -47,31 +47,28 @@ The fact package implements a three-stage **Control Flow** pattern for reliable 
 
 ---
 
-## Repository Structure
+## Tech Stack
 
-```text
-Retail-Sales-DWH-SSIS/
-├── README.md
-├── .gitignore
-├── sql/
-│   ├── 01_create_dwh_tables.sql
-│   └── 02_validation_queries.sql
-├── ssis/
-│   └── Sales_SSIS_Project/
-│       ├── CustomerDim.dtsx
-│       ├── ProductDim.dtsx
-│       ├── SalesMan.dtsx
-│       ├── SalesFact.dtsx
-│       ├── OLAP Conn.conmgr
-│       ├── OLTP Conn.conmgr
-│       ├── Project.params
-│       ├── Sales SSIS Project.database
-│       ├── Sales SSIS Project.dtproj
-│       └── Sales SSIS Project.sln
-└── docs/
-    └── screenshots/
-        ├── dwh_schema.png
-        ├── ctrl_flow_fact.png
-        ├── customer_dim.png
-        ├── product_dim.png
-        └── salesman_dim.png
+* **Database Engine:** Microsoft SQL Server
+* **Query Language:** T-SQL
+* **ETL / Integration:** SQL Server Integration Services (SSIS) / Visual Studio
+* **Data Modeling:** Star Schema (Surrogate Keys, SCD, Watermark Incremental Pattern)
+
+---
+
+## How to Run
+
+1. **Database Setup:** Execute the schema creation script in SSMS to create the `sales_dwh` schema, dimension/fact tables, foreign key constraints, and `meta_control_table`.
+2. **Configure Connections:** Open `Sales SSIS Project.sln` in Visual Studio and update `OLTP Conn.conmgr` and `OLAP Conn.conmgr` to point to your local SQL Server instance.
+3. **Execute Dimension Packages:** Run `CustomerDim.dtsx`, `ProductDim.dtsx`, and `SalesMan.dtsx` first to populate surrogate keys.
+4. **Execute Fact Package:** Run `SalesFact.dtsx` to perform the incremental fact load.
+5. **Validate Data:** Execute the validation queries script to verify row counts, referential integrity, and watermark updates.
+
+---
+
+## Contact & Connect
+
+Feel free to reach out for collaboration, feedback, or opportunities in **Data Engineering** and **Business Intelligence**:
+
+* **LinkedIn:** [Mohammed Mamdouh](https://www.linkedin.com/in/mohammed-mamdouh-986976224/)
+* **Email:** [your.email@example.com](mailto:mamdouhd845@gmail.com)
